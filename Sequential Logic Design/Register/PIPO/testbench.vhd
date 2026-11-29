@@ -17,8 +17,13 @@ begin
          D => D,
          Q => Q
       );
+   clk <= not clk after 5 ns;
    stimulus: process
    begin
+      rst <= '1';
+      wait for 10 ns;
+      rst <= '0';
+      wait for 10 ns;
       D <= 1010;
       wait for 10 ns;
       D <= 1100;
